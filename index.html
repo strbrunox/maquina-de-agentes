@@ -171,7 +171,7 @@ footer.site p{max-width:760px;margin:0 auto 8px}
       <h1>Uma <em>agência inteira</em> de IA trabalhando com você, dentro do Claude.</h1>
       <p class="lead">São 15 profissionais de IA que pesquisam seu mercado, montam sua oferta e escrevem sua página, seus anúncios, roteiros de vídeo e conteúdo. Você conversa, revisa e aprova cada entrega.</p>
       <a class="cta js-buy" href="https://pay.hub.la/Vk8X6ba8CaW5ztjaxqr0">QUERO A MINHA AGÊNCIA</a>
-      <p class="under"><b>R$ 99,90</b> à vista ou parcelado no cartão · pagamento único, sem mensalidade · garantia de 7 dias</p>
+      <p class="under"><b>R$ 99,90</b> à vista ou <b>12x de R$ 10,15</b> no cartão · pagamento único, sem mensalidade · garantia de 7 dias</p>
       <ul class="chips"><li>Funciona no Claude, até no plano grátis</li><li>Instala em minutos</li><li>Suporte no WhatsApp por 30 dias</li></ul>
     </div>
     <div class="chat" aria-label="Exemplo da agência trabalhando no chat do Claude">
@@ -188,6 +188,14 @@ footer.site p{max-width:760px;margin:0 auto 8px}
     </div>
   </div>
 </header>
+
+<section class="band" id="prova" hidden>
+  <div class="wrap narrow">
+    <h2>Veja funcionando de verdade</h2>
+    <p class="lead">Gravação da minha tela, sem cortes de mentira: eu escrevo "iniciar agência" no Claude e a agência entrega, etapa por etapa.</p>
+    <video id="provaVideo" src="prova.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:14px;margin-top:16px;background:#000"></video>
+  </div>
+</section>
 
 <section class="band alt" id="video">
   <div class="wrap vid">
@@ -278,12 +286,24 @@ footer.site p{max-width:760px;margin:0 auto 8px}
   </div>
 </section>
 
+<section class="band" id="comparacao">
+  <div class="wrap narrow">
+    <h2>Pra comparar</h2>
+    <div class="stack">
+      <div class="item"><div><b>Agência cuidando só das suas redes sociais</b><span>De R$ 1.000 a R$ 10.000 por mês, segundo levantamento da Hostinger (2026).</span></div><span class="tag">TODO MÊS</span></div>
+      <div class="item"><div><b>Máquina de Agentes</b><span>R$ 99,90 uma vez só. Estratégia, oferta, página, anúncios, roteiros e conteúdo.</span></div><span class="tag">UMA VEZ</span></div>
+    </div>
+    <p class="under" style="margin-top:14px">Não é a mesma coisa que contratar uma agência: aqui é você quem conversa com a IA, revisa, aprova e publica. Em troca, custa uma fração e fica com você.</p>
+  </div>
+</section>
+
 <section class="band alt" id="preco">
   <div class="wrap">
     <div class="price">
       <p class="k">Tudo isso por</p>
       <strong>R$ 99,90</strong>
-      <p class="ou">à vista ou parcelado no cartão</p>
+      <p class="ou">à vista, ou 12x de R$ 10,15 no cartão</p>
+      <p class="under" style="margin-top:0;font-size:13px">O parcelado tem acréscimo da Hubla.</p>
       <p class="under" style="margin-top:0">Pagamento único. Sem mensalidade.</p>
       <ul>
         <li>Máquina de Agentes com 15 profissionais</li>
@@ -397,6 +417,10 @@ footer.site p{max-width:760px;margin:0 auto 8px}
     if (HUBLA_URL) { b.href = HUBLA_URL; b.target = '_self'; }
     else b.addEventListener('click', ()=>{ notes.forEach(n=>n.classList.add('on')); });
   });
+
+  // prova real: a seção só aparece quando o arquivo prova.mp4 existir
+  const pv = document.getElementById('provaVideo');
+  pv.addEventListener('loadedmetadata', ()=>{ document.getElementById('prova').hidden = false; });
 
   // vídeo
   const v = document.getElementById('vsl'), p = document.getElementById('play');
