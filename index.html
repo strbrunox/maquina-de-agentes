@@ -426,7 +426,6 @@ fbq('init','2824985574213686');fbq('track','PageView');fbq('track','ViewContent'
   document.querySelectorAll('.js-buy').forEach(b=>{
     if (HUBLA_URL) { b.href = HUBLA_URL; b.target = '_self'; }
     else b.addEventListener('click', ()=>{ notes.forEach(n=>n.classList.add('on')); });
-    b.addEventListener('click', ()=>{ if (window.fbq) fbq('track','InitiateCheckout',{value:99.90,currency:'BRL'}); });
   });
 
   // prova real: a seção só aparece quando o arquivo prova.mp4 existir
