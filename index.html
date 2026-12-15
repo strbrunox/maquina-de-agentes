@@ -161,6 +161,16 @@ footer.site p{max-width:760px;margin:0 auto 8px}
 @media(max-width:900px){.hero .grid,.vid,.demo{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{font-size:16px}.dock{display:flex}footer.site{padding-bottom:120px}.two{grid-template-columns:minmax(0,1fr)}.guar,.who{grid-template-columns:minmax(0,1fr)}.cta{width:100%}.lead{font-size:17px}.ask{display:none}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2824985574213686');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Máquina de Agentes',value:99.90,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2824985574213686&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -416,6 +426,7 @@ footer.site p{max-width:760px;margin:0 auto 8px}
   document.querySelectorAll('.js-buy').forEach(b=>{
     if (HUBLA_URL) { b.href = HUBLA_URL; b.target = '_self'; }
     else b.addEventListener('click', ()=>{ notes.forEach(n=>n.classList.add('on')); });
+    b.addEventListener('click', ()=>{ if (window.fbq) fbq('track','InitiateCheckout',{value:99.90,currency:'BRL'}); });
   });
 
   // prova real: a seção só aparece quando o arquivo prova.mp4 existir
