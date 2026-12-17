@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Ateliê Araucária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: um book de campanha de moda, mostrado a quem vai comprar a agência
+   IDEA o dossiê que uma agência entrega a uma boutique: briefing, peças e plano, página por página
+   PICTURE o quadro dos 15 agentes carimbando cada entrega, sob um horizonte de araucárias
+   COLOUR branco, vinho #6b1d3a dominante, verde araucária #2f5a46 de apoio, rosa #f6d5de de acento
+   TYPE DM Serif Display nos títulos + Inter no texto
+   LAYOUT topo: título sobre o quadro dos agentes em largura total; seções em duas colunas que empilham abaixo de 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d11);--ink:light-dark(#1c1418,#f5eef1);--soft:light-dark(#6a5a61,#bfaeb5);--wine:light-dark(#6b1d3a,#e88aa8);--wineF:light-dark(#6b1d3a,#3d1424);--onF:#fff;--pine:light-dark(#2f5a46,#8fc4a6);--pineF:light-dark(#2f5a46,#16302a);--blush:light-dark(#f6d5de,#3a2030);--card:light-dark(#fbf4f6,#1f151a);--line:light-dark(#ead9df,#3a2a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--wineF);color:var(--onF);padding-bottom:0;position:relative}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero p{color:#f3dfe6;font-size:17px;max-width:62ch}
+.tag{display:inline-block;background:var(--blush);color:#6b1d3a;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:14px}
+:root .hero .tag{background:#f6d5de}
+.brief{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;font-size:14px}
+.brief dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0}
+.brief dt{color:#f6c7d5}.brief dd{margin:0}
+.sky{display:block;width:100%;height:90px;margin-top:28px}
+.board{background:var(--pineF);color:#fff;padding-top:28px}
+.board h2{font-size:26px;margin-bottom:6px}
+.board .lead{color:#d4e8dc;margin-bottom:20px}
+.agents{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.agents a{display:flex;flex-direction:column;gap:4px;height:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px;color:#fff;text-decoration:none;position:relative;transition:background .2s}
+.agents a:hover,.agents a:focus-visible{background:rgba(255,255,255,.16);outline:2px solid #f6d5de;outline-offset:2px}
+.agents .n{width:28px;height:28px;border-radius:50%;background:#f6d5de;color:#6b1d3a;display:grid;place-items:center;font-weight:700;font-size:13px}
+.agents b{font-size:14px;line-height:1.25}
+.agents span{font-size:13px;color:#cfe3d7;line-height:1.35}
+.agents .ok{position:absolute;top:10px;right:10px;font-size:12px;font-weight:700;color:#0f2a1e;background:#9fe0b9;border-radius:99px;padding:2px 8px;animation:stamp .4s ease-out both;animation-delay:calc(var(--i) * .18s)}
+@keyframes stamp{from{transform:scale(1.8) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.agents .ok{animation:none}}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--wine);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:99px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--blush);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.sec{border-bottom:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;color:var(--pine);font-weight:600;font-size:14px;margin-bottom:10px;flex-wrap:wrap}
+.who i{font-style:normal;background:var(--pine);color:var(--bg);border-radius:99px;padding:2px 10px;font-size:13px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+ul.clean{margin:0;padding-left:18px}ul.clean li{margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--wine);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.nw{white-space:nowrap}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-top:20px}
+.kit .art{background:var(--blush);display:grid;place-items:center;padding:20px;min-height:300px}
+.kit .art svg{width:100%;max-width:340px;height:auto}
+.kit .info{padding:24px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0}
+.price s{color:var(--soft)}
+.price strong{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(40px,6vw,60px);font-weight:400;color:var(--wine);line-height:1}
+.bon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.bon div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.bon b{display:block;color:var(--wine)}
+.browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:20px;box-shadow:0 10px 30px -18px rgba(60,10,30,.35)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.bar span{margin-left:10px;overflow-wrap:anywhere}
+.lp section{padding:24px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+.lp section:last-child{border-bottom:0}
+.lp .lphero{background:var(--wineF);color:#fff;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.lp .lphero h3{font-size:clamp(28px,4vw,40px)}
+.lp .lphero p{color:#f3dfe6}
+.lbl{font-size:13px;color:var(--pine);font-weight:600;margin-bottom:6px}
+.lphero .lbl{color:#f6c7d5}
+.btn{display:inline-block;background:#f6d5de;color:#6b1d3a;font-weight:700;border-radius:99px;padding:12px 20px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:14px;color:var(--soft);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.ad{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.ad .head{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px}
+.ad .head i{width:28px;height:28px;border-radius:50%;background:#6b1d3a;display:inline-block}
+.ad .head small{display:block;color:var(--soft);font-size:13px}
+.poster{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster p{position:relative;font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.4vw,28px);line-height:1.1;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.ad .body{padding:14px;font-size:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ad .cta{background:var(--card);border-top:1px solid var(--line);padding:10px 14px;font-weight:600;font-size:14px;color:var(--wine)}
+.meta{font-size:13px;color:var(--soft)}
+.meta b{color:var(--ink)}
+.script td:first-child{font-weight:700;color:var(--wine);white-space:nowrap}
+.cal{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.cal li{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cal .d{font-family:"DM Serif Display",Georgia,serif;font-size:30px;line-height:1;color:var(--wine)}
+.cal .d small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--soft);margin-top:4px}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin-bottom:6px;background:var(--blush);color:var(--wine)}
+.chat{background:light-dark(#efe7e3,#1a1316);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;background:var(--bg);box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.me{align-self:flex-end;background:light-dark(#d9f7d1,#1f3a2a)}
+.msg small{display:block;color:var(--soft);font-size:13px;margin-bottom:2px;font-weight:600}
+.objs{display:grid;gap:10px}
+.objs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.objs b{color:var(--wine)}
+.seq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.seq .card{font-size:14px}
+.seq .when{font-family:"DM Serif Display",Georgia,serif;font-size:28px;color:var(--wine);line-height:1;margin-bottom:6px}
+.qc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px}
+.qc li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
+.qc li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--pine);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.close{background:var(--wineF);color:#fff}
+.close p{color:#f3dfe6}
+.close .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.close .tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.close .tot div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px}
+.close .tot b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:36px;font-weight:400;line-height:1;color:#f6d5de}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--soft)}
+.copy{float:right;font-size:13px;padding:8px 14px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--wine);cursor:pointer;font-weight:600}
+.copy:focus-visible,.btn:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+@media(max-width:1000px){.agents{grid-template-columns:repeat(3,minmax(0,1fr))}.ads{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.hero .top,.cols,.kit,.lp .lphero,.close .grid{grid-template-columns:minmax(0,1fr)}.g3,.seq,.bon{grid-template-columns:minmax(0,1fr)}.cal li{grid-template-columns:80px minmax(0,1fr)}.cal li>div:last-child{grid-column:2}.qc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.agents{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ads{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:600}.close .tot{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.close .tot b{font-size:28px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap top">
+    <div>
+      <span class="tag">Cliente fictício, criado só para demonstração</span>
+      <h1>Ateliê Araucária: uma campanha inteira, feita por 15 especialistas de IA</h1>
+      <p>Um pedido de uma linha virou estratégia, oferta, página de vendas, 3 anúncios, roteiro de vídeo, 7 dias de conteúdo, scripts de WhatsApp e pós-venda. Tudo abaixo foi produzido pela Agência de IA, um agente de cada vez, na ordem do fluxo para lojistas.</p>
+    </div>
+    <div class="brief">
+      <dl>
+        <dt>Loja</dt><dd>Ateliê Araucária (inventada)</dd>
+        <dt>Vende</dt><dd>Moda feminina: vestidos, alfaiataria leve e tricô, do 36 ao 48</dd>
+        <dt>Onde</dt><dd>Showroom com hora marcada no Água Verde, Curitiba</dd>
+        <dt>Canais</dt><dd>Instagram e WhatsApp, entrega por motoboy</dd>
+        <dt>Ticket médio</dt><dd class="nw">R$ 180</dd>
+        <dt>Objetivo</dt><dd>Vender mais em dezembro</dd>
+      </dl>
+    </div>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="trees"></g></svg>
+</header>
+
+<section class="band board">
+  <div class="wrap">
+    <h2>A equipe trabalhando, do briefing à revisão</h2>
+    <p class="lead">Cada profissional entrega um material completo que o próximo aproveita. Toque em um agente para ver a entrega dele.</p>
+    <ol class="agents" id="agents"></ol>
+  </div>
+</section>
+
+<nav class="scroll" aria-label="Seções">
+  <a href="#estrategia">Estratégia</a><a href="#pesquisa">Pesquisa</a><a href="#oferta">Oferta</a><a href="#pagina">Página de vendas</a><a href="#anuncios">3 anúncios</a><a href="#roteiro">Roteiro 1 min</a><a href="#calendario">7 dias</a><a href="#whatsapp">WhatsApp</a><a href="#recuperacao">Recuperação</a><a href="#seo">SEO</a><a href="#metricas">Métricas</a><a href="#posvenda">Pós-venda</a><a href="#qualidade">Revisão</a>
+</nav>
+
+<main>
+<section class="band sec" id="estrategia"><div class="wrap">
+  <div class="who"><i>1</i> Diretor de Estratégia</div>
+  <h2>Posicionamento: roupa feita para o clima de Curitiba</h2>
+  <div class="cols">
+    <div>
+      <p>Curitiba tem sol de manhã, garoa à tarde e vento à noite. A cliente do Ateliê sai cedo para o trabalho e só volta depois do happy hour. A promessa da loja é simples e verificável: <b>um look que aguenta o dia inteiro</b>, em tamanhos do 36 ao 48, com provador em casa.</p>
+      <p><b>Público:</b> mulheres de 28 a 45 anos, que trabalham fora, moram a até 8 km do Água Verde e compram pelo celular.</p>
+      <p><b>Meta do mês (entregas, não faturamento):</b> oferta publicada, campanha local no ar, 7 dias de conteúdo postados e todo contato no WhatsApp respondido com o script.</p>
+    </div>
+    <div class="card">
+      <h3>Plano em 6 etapas</h3>
+      <ol class="steps">
+        <li><div><b>Pesquisa</b>: concorrência do bairro e dores da cliente</div></li>
+        <li><div><b>Oferta</b>: um kit âncora com motivo real para comprar agora</div></li>
+        <li><div><b>Página e anúncios</b>: página no link da bio e 3 anúncios por raio</div></li>
+        <li><div><b>Conteúdo</b>: 7 dias de posts, Reels e stories</div></li>
+        <li><div><b>Atendimento</b>: script de WhatsApp e mensagens de recuperação</div></li>
+        <li><div><b>Pós-venda</b>: avaliação no Google e campanha de recompra</div></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="pesquisa"><div class="wrap">
+  <div class="who"><i>2</i> Pesquisador de Mercado</div>
+  <h2>O espaço livre: preço à vista, prova em corpo real e resposta rápida</h2>
+  <div class="cols">
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Concorrente</th><th>Força</th><th>Brecha</th></tr></thead>
+        <tbody>
+          <tr><td>Lojas de shopping</td><td>Variedade e marca conhecida</td><td>Atendimento impessoal, grade esgota nos tamanhos maiores</td></tr>
+          <tr><td>Fast fashion online</td><td>Preço baixo</td><td>Caimento incerto e troca demorada pelos Correios</td></tr>
+          <tr><td>Boutiques de Instagram</td><td>Proximidade com a dona</td><td>"Preço no direct", foto só em manequim, demora para responder</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Dores da cliente (hipóteses para validar)</h3>
+      <ul class="clean">
+        <li>"Saio de casa com frio e às 14h estou derretendo."</li>
+        <li>"Compro online e não serve. Trocar dá preguiça."</li>
+        <li>"Odeio perguntar o preço e esperar horas."</li>
+        <li>"Não tenho tempo de ir ao shopping no fim de ano."</li>
+        <li>"Quero uma roupa que vá do trabalho para a confraternização."</li>
+      </ul>
+      <p class="meta" style="margin-top:10px">Frases escritas como hipótese. Na loja real, o pesquisador confirma com 5 clientes antes da campanha.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="oferta"><div class="wrap">
+  <div class="who"><i>3</i> Especialista em Oferta</div>
+  <h2>Kit Dia Inteiro Curitiba</h2>
+  <div class="kit">
+    <div class="art">
+      <svg viewBox="0 0 340 300" role="img" aria-label="Ilustração do kit: vestido midi, cardigan e cinto">
+        <ellipse cx="170" cy="285" rx="140" ry="10" fill="#6b1d3a" opacity=".12"/>
+        <g transform="translate(40 20)">
+          <path d="M40 0h40l6 18c10 6 16 20 18 40l-8 40 22 160H8l22-160-8-40c2-20 8-34 18-40z" fill="#6b1d3a"/>
+          <path d="M60 0h20l6 18c10 6 16 20 18 40l-8 40 22 160H60z" fill="#4e1229"/>
+          <rect x="24" y="96" width="74" height="10" rx="3" fill="#2a1a12"/>
+          <rect x="54" y="94" width="14" height="14" rx="2" fill="none" stroke="#d9b56a" stroke-width="3"/>
+        </g>
+        <g transform="translate(180 40)">
+          <path d="M30 0h60l30 30-14 20-14-12v172H28V38L14 50 0 30z" fill="#e9b9c6"/>
+          <path d="M60 4v206" stroke="#c9879a" stroke-width="3"/>
+          <g fill="#c9879a"><circle cx="66" cy="60" r="3"/><circle cx="66" cy="95" r="3"/><circle cx="66" cy="130" r="3"/><circle cx="66" cy="165" r="3"/></g>
+          <path d="M28 190h64" stroke="#c9879a" stroke-width="2" stroke-dasharray="4 4"/>
+        </g>
+      </svg>
+    </div>
+    <div class="info">
+      <p><b>O que vem:</b> vestido midi de viscose (R$ 189) + cardigan leve de tricô (R$ 159) + cinto (R$ 49). Separado, sai por <span class="nw">R$ 397</span>.</p>
+      <div class="price"><s class="nw">R$ 397</s><strong class="nw">R$ 329</strong><span class="nw">3x sem juros</span></div>
+      <p>No Pix, 5% de desconto: <b class="nw">R$ 312,55</b>.</p>
+      <p><b>Motivo para comprar agora:</b> pedidos até 20/12 chegam antes do Natal em Curitiba e região. Produção pequena de 40 kits, 8 por tamanho.</p>
+      <p><b>Garantia:</b> troca grátis em 7 dias. Na compra à distância, vale o direito de arrependimento de 7 dias do Código de Defesa do Consumidor.</p>
+      <div class="bon">
+        <div><b>Provador em casa</b>O motoboy leva 2 tamanhos. Você fica com o que servir.</div>
+        <div><b>3 looks em 10 min</b>Chamada de vídeo no WhatsApp para montar looks com o kit.</div>
+        <div><b>Troca sem custo</b>Busca na sua casa, sem ir aos Correios.</div>
+      </div>
+      <p class="meta" style="margin-top:12px">Preços, estoque e prazos são da loja fictícia. Numa loja real, a agência só usa o que a dona autorizar.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="pagina"><div class="wrap">
+  <div class="who"><i>4</i> Copywriter <i>6</i> Criador de Página</div>
+  <h2>Página de vendas, seção por seção</h2>
+  <div class="browser">
+    <div class="bar"><i></i><i></i><i></i><span>ateliearaucaria.com.br/kit (endereço de exemplo)</span></div>
+    <div class="lp">
+      <section class="lphero">
+        <div>
+          <div class="lbl">Título e promessa</div>
+          <h3>O look que aguenta o dia inteiro em Curitiba</h3>
+          <p>Vestido midi, cardigan leve e cinto, pensados para sol de manhã e garoa à tarde. Do 36 ao 48, com provador em casa.</p>
+          <span class="btn">Quero meu kit no WhatsApp</span>
+        </div>
+        <div class="brief"><b>R$ 329</b> em 3x sem juros<br>ou <b>R$ 312,55</b> no Pix<br><span style="color:#f6c7d5">Pedidos até 20/12 chegam antes do Natal</span></div>
+      </section>
+      <section>
+        <div class="g3">
+          <div><div class="lbl">Para quem é</div><p>Para quem sai cedo, volta tarde e não quer trocar de roupa no meio do dia. Para quem cansou de comprar online e errar o tamanho.</p></div>
+          <div><div class="lbl">O que você recebe</div><ul class="clean"><li>Vestido midi de viscose, em 3 cores</li><li>Cardigan leve de tricô</li><li>Cinto que marca a cintura</li><li>Chamada de 10 min para montar 3 looks</li></ul></div>
+          <div><div class="lbl">Como funciona</div><ol class="clean" style="padding-left:18px;margin:0"><li>Escolha cor e tamanho no WhatsApp</li><li>O motoboy leva 2 tamanhos</li><li>Prove em casa e pague só o que ficar</li></ol></div>
+        </div>
+      </section>
+      <section>
+        <div class="g3">
+          <div><div class="lbl">Preço</div><p>Separado, as peças custam R$ 397. No kit, R$ 329 em 3x sem juros, ou R$ 312,55 no Pix.</p></div>
+          <div><div class="lbl">Garantia</div><p>Não serviu ou não gostou? Troca grátis em 7 dias, com busca na sua casa.</p></div>
+          <div><div class="lbl">Depoimentos</div><div class="empty">Espaço reservado. Só entram fotos e falas reais de clientes, com autorização, depois das primeiras vendas.</div></div>
+        </div>
+      </section>
+      <section>
+        <div class="lbl">Perguntas frequentes</div>
+        <details><summary>Como sei meu tamanho?</summary><p>Mandamos a tabela com medidas em centímetros e, na dúvida, o motoboy leva os 2 tamanhos mais próximos.</p></details>
+        <details><summary>Vocês entregam fora de Curitiba?</summary><p>Sim, pelos Correios para todo o Brasil. O provador em casa vale para Curitiba e região metropolitana.</p></details>
+        <details><summary>O tecido amassa?</summary><p>A viscose tem caimento fluido e amassa pouco. Mostramos no vídeo como fica depois de um dia de uso.</p></details>
+        <details><summary>Posso trocar a cor do cardigan?</summary><p>Pode. O kit tem 3 combinações de cor, e a gente monta a sua no WhatsApp.</p></details>
+        <details><summary>Até quando vale o prazo de Natal?</summary><p>Pedidos até 20/12 chegam antes do Natal em Curitiba e região. Depois disso, o kit continua à venda enquanto houver estoque.</p></details>
+      </section>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="anuncios"><div class="wrap">
+  <div class="who"><i>7</i> Gestor de Tráfego <i>4</i> Copywriter <i>9</i> Designer de Criativos</div>
+  <h2>3 anúncios para testar, cada um com um ângulo</h2>
+  <p>Objetivo: mensagens no WhatsApp. Verba sugerida de <span class="nw">R$ 30/dia</span>, R$ 10 por anúncio, por 7 dias. Depois disso, a verba vai para o anúncio com menor custo por conversa.</p>
+  <div class="ads" id="ads"></div>
+</div></section>
+
+<section class="band sec" id="roteiro"><div class="wrap">
+  <div class="who"><i>5</i> Roteirista de Vídeo</div>
+  <h2>Reels de 1 minuto: "O dia inteiro com o mesmo look"</h2>
+  <p>Gravado no celular, na vertical, com a dona da loja ou uma cliente real vestindo o kit. Sem atriz e sem resultado inventado.</p>
+  <div class="scroll" style="margin-top:16px"><table class="stack script" id="roteiroT"><thead><tr><th>Tempo</th><th>Imagem</th><th>Fala</th><th>Texto na tela</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="calendario"><div class="wrap">
+  <div class="who"><i>8</i> Social Media</div>
+  <h2>7 dias de conteúdo, de 7 a 13 de dezembro</h2>
+  <p>Alterna produto, bastidor, prova, dica e oferta. Cada post já tem legenda e chamada para ação.</p>
+  <ol class="cal" id="cal"></ol>
+</div></section>
+
+<section class="band sec" id="whatsapp"><div class="wrap">
+  <div class="who"><i>10</i> Atendimento e Vendas</div>
+  <h2>Script de WhatsApp que leva da pergunta ao pedido</h2>
+  <div class="cols">
+    <div class="chat" id="chat"></div>
+    <div>
+      <h3 style="margin-bottom:10px">As 5 objeções mais comuns</h3>
+      <div class="objs" id="objs"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="recuperacao"><div class="wrap">
+  <div class="who"><i>11</i> E-mail e Automação</div>
+  <h2>Recuperação de quem perguntou e sumiu</h2>
+  <p>Três mensagens, enviadas pela etiqueta "orçamento enviado" do WhatsApp Business. Se a cliente pedir para parar, para.</p>
+  <div class="seq" id="seq"></div>
+</div></section>
+
+<section class="band sec" id="seo"><div class="wrap">
+  <div class="who"><i>12</i> SEO e Conteúdo</div>
+  <h2>Ser encontrada por quem procura no Google e no Instagram</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Perfil da Empresa no Google</h3>
+      <ul class="clean">
+        <li>Categoria: "Loja de roupas femininas"</li>
+        <li>Descrição com bairro, tamanhos e provador em casa</li>
+        <li>10 fotos reais do showroom e das peças vestidas</li>
+        <li>Responder toda avaliação em até 48 horas</li>
+      </ul>
+      <h3 style="margin:16px 0 8px">Palavras-chave</h3>
+      <p>loja de roupa feminina Água Verde · vestido midi Curitiba · moda feminina tamanho 48 Curitiba · roupa para confraternização de fim de ano</p>
+    </div>
+    <div class="card">
+      <h3>3 pautas para o blog e o carrossel</h3>
+      <ol class="clean">
+        <li><b>Como se vestir para o clima de Curitiba sem trocar de roupa no meio do dia</b>, com 4 combinações em camadas.</li>
+        <li><b>Tabela de medidas do 36 ao 48: como acertar o tamanho comprando pelo celular</b>, com passo a passo da fita métrica.</li>
+        <li><b>O que vestir na confraternização da firma</b>, com 3 looks do escritório para a festa.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="metricas"><div class="wrap">
+  <div class="who"><i>13</i> Analista de Métricas</div>
+  <h2>O painel da semana: 5 números e o que fazer com cada um</h2>
+  <p>A loja ainda não tem dados, então nada aqui é resultado. É a planilha que o analista lê toda segunda-feira, com a regra de decisão já combinada.</p>
+  <div class="scroll" style="margin-top:16px"><table class="stack">
+    <thead><tr><th>Número</th><th>Onde ver</th><th>Regra de decisão</th></tr></thead>
+    <tbody>
+      <tr><td>Custo por conversa iniciada</td><td>Gerenciador de Anúncios</td><td>Depois de 3 dias, o anúncio que custar o dobro dos outros é pausado e a verba vai para o melhor</td></tr>
+      <tr><td>Tempo de primeira resposta</td><td>WhatsApp Business</td><td>Acima de 15 minutos no horário comercial, ativar a mensagem automática e revisar a escala</td></tr>
+      <tr><td>Conversas que viram pedido</td><td>Etiquetas do WhatsApp</td><td>Se cair, o problema está no atendimento: revisar o script antes de mexer no anúncio</td></tr>
+      <tr><td>Ticket médio</td><td>Planilha de vendas</td><td>Abaixo de R$ 180, oferecer o cinto ou um segundo vestido no fechamento</td></tr>
+      <tr><td>Salvamentos e compartilhamentos</td><td>Instagram</td><td>O formato de post mais salvo ganha mais um dia no calendário da semana seguinte</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band sec" id="posvenda"><div class="wrap">
+  <div class="who"><i>14</i> Suporte e Pós-venda</div>
+  <h2>Fazer a cliente voltar e indicar</h2>
+  <div class="seq" id="pos"></div>
+</div></section>
+
+<section class="band sec" id="qualidade"><div class="wrap">
+  <div class="who"><i>15</i> Controlador de Qualidade</div>
+  <h2>Revisão final antes de ir para o ar</h2>
+  <div class="cols">
+    <ul class="qc">
+      <li>Mesmo preço em todas as peças: R$ 329, 3x sem juros, R$ 312,55 no Pix</li>
+      <li>Mesma promessa: look para o dia inteiro, do 36 ao 48</li>
+      <li>Nenhum depoimento ou resultado inventado</li>
+      <li>Prazo de Natal igual na página, nos anúncios e no WhatsApp</li>
+      <li>Toda foto com pessoa real tem autorização por escrito</li>
+      <li>Garantia e direito de arrependimento escritos sem letra miúda</li>
+      <li>Botão da página abre o WhatsApp com mensagem pronta</li>
+      <li>Nenhuma promessa de faturamento</li>
+    </ul>
+    <div class="card">
+      <h3>Pendências para a loja real</h3>
+      <p>Antes de publicar, a dona confirma preços, estoque por tamanho e o prazo de entrega de 20/12. Sem esse "aprovado", nada vai para o ar.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<section class="band close">
+  <div class="wrap grid">
+    <div>
+      <h2>Isso é o que sai de um pedido de uma linha</h2>
+      <p>Uma pessoa sozinha precisaria ser estrategista, redatora, roteirista, gestora de tráfego, designer e atendente ao mesmo tempo. Na Agência de IA, cada função tem seu especialista, e você só aprova.</p>
+      <p><b style="color:#fff">Agência de IA:</b> R$ 390 à vista ou 12x de R$ 39,70. Funciona dentro do Claude.</p>
+    </div>
+    <div class="tot">
+      <div><b>15</b>especialistas</div>
+      <div><b>13</b>entregas prontas</div>
+      <div><b>2</b>fluxos: lojista e digital</div>
+    </div>
+  </div>
+</section>
+<footer>Ateliê Araucária é uma loja fictícia. Nomes, preços, estoque e endereço foram criados para esta demonstração. Nenhum número aqui é resultado de venda real.</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const agents=[
+["Diretor de Estratégia","Posicionamento e plano em 6 etapas","estrategia"],
+["Pesquisador de Mercado","Mapa de concorrentes e 5 dores","pesquisa"],
+["Especialista em Oferta","Kit de R$ 329 com 3 bônus e garantia","oferta"],
+["Copywriter","Textos da página e dos 3 anúncios","pagina"],
+["Roteirista de Vídeo","Reels de 1 minuto, cena a cena","roteiro"],
+["Criador de Página","Página de vendas completa","pagina"],
+["Gestor de Tráfego","Campanha local por raio de 8 km","anuncios"],
+["Social Media","Calendário de 7 dias","calendario"],
+["Designer de Criativos","Briefing visual dos 3 criativos","anuncios"],
+["Atendimento e Vendas","Script de WhatsApp e 5 objeções","whatsapp"],
+["E-mail e Automação","3 mensagens de recuperação","recuperacao"],
+["SEO e Conteúdo","Perfil no Google e 3 pautas","seo"],
+["Analista de Métricas","Painel com regras de decisão","metricas"],
+["Suporte e Pós-venda","Agradecimento, avaliação e recompra","posvenda"],
+["Controlador de Qualidade","Checklist final aprovado","qualidade"]];
+document.getElementById('agents').innerHTML=agents.map((a,i)=>`<li><a href="#${a[2]}"><span class="n">${i+1}</span><b>${esc(a[0])}</b><span>${esc(a[1])}</span><em class="ok" style="--i:${i}">feito</em></a></li>`).join('');
+
+/* araucárias */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let t='<rect x="0" y="82" width="1200" height="8" fill="#2f5a46"/>';
+for(let x=10;x<1200;x+=38+rnd()*40){const h=40+rnd()*45,w=h*.9,y=88-h,o=(.35+rnd()*.5).toFixed(2);
+t+=`<g opacity="${o}"><rect x="${x-2}" y="${y+h*.3}" width="4" height="${h*.7}" fill="#1b3a2c"/><path d="M${x-w/2} ${y+h*.28}Q${x} ${y-h*.05} ${x+w/2} ${y+h*.28}Q${x} ${y+h*.12} ${x-w/2} ${y+h*.28}Z" fill="#2f5a46"/><path d="M${x-w/3} ${y+h*.12}Q${x} ${y-h*.12} ${x+w/3} ${y+h*.12}Q${x} ${y+h*.02} ${x-w/3} ${y+h*.12}Z" fill="#3c7259"/></g>`}
+document.getElementById('trees').innerHTML=t;
+
+const ads=[
+{name:"Clima de Curitiba",bg:["#6b1d3a","#a8476b"],line:"Sol às 9h, garoa às 15h. Seu look aguenta?",
+text:"Em Curitiba, a gente vive 4 estações num dia. O Kit Dia Inteiro tem vestido midi, cardigan leve e cinto, pensados para o sol de manhã e a garoa à tarde. Do 36 ao 48, com provador em casa. Chama no WhatsApp e escolha sua cor.",
+pub:"Mulheres de 28 a 45 anos, raio de 8 km do Água Verde, interesse em moda e trabalho",
+vis:"Reels 9:16 com tela dividida: a mesma mulher de vestido ao sol, e de cardigan na garoa. Cores do kit em destaque, texto grande no topo.",scene:"sun"},
+{name:"Provador em casa",bg:["#2f5a46","#4f8a6c"],line:"Prove em casa antes de pagar.",
+text:"Errou o tamanho comprando online? Aqui não tem isso. O motoboy leva 2 tamanhos até você, em Curitiba e região. Você prova com calma e paga só o que ficar. Kit Dia Inteiro por R$ 329 em 3x.",
+pub:"Mulheres de 25 a 50 anos em Curitiba e região metropolitana, interesse em compras online",
+vis:"Carrossel de 4 cards: sacola da loja na porta, 2 tamanhos na cama, espelho, mensagem de \"fiquei com o M\". Fotos reais, sem banco de imagens.",scene:"bag"},
+{name:"Do 36 ao 48",bg:["#8a3b55","#d07a96"],line:"O mesmo vestido em 4 corpos reais.",
+text:"Nada de foto só em manequim. Mostramos o vestido midi do Kit Dia Inteiro no 38, no 42, no 46 e no 48, em mulheres de verdade. Escolha o seu e receba antes do Natal: pedidos até 20/12.",
+pub:"Pessoas parecidas com quem já conversou no WhatsApp ou interagiu com o Instagram nos últimos 60 dias",
+vis:"Foto 4:5 com 4 mulheres lado a lado, cada uma com o tamanho escrito na barra do vestido. Só com autorização por escrito de quem aparece.",scene:"four"}];
+const dress=(x,s,c)=>`<path transform="translate(${x} ${200-110*s}) scale(${s})" d="M20 0h20l4 12c7 4 10 12 11 26l-5 24 16 48H-6l16-48-5-24c1-14 4-22 11-26z" fill="${c}"/>`;
+const scenes={
+sun:(a,b)=>`<rect width="100" height="125" fill="${a}"/><rect x="100" width="100" height="250" fill="${b}"/><rect width="100" height="250" fill="${a}"/><circle cx="50" cy="55" r="22" fill="#f6d5de"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${118+i*11} ${30+i%3*14}l-6 14" stroke="#f6d5de" stroke-width="2" opacity=".7"/>`).join('')}${dress(22,1.2,'#f6d5de')}${dress(122,1.2,'#ffffff')}`,
+bag:(a,b)=>`<rect width="200" height="250" fill="${a}"/><circle cx="160" cy="40" r="60" fill="${b}"/><rect x="55" y="70" width="90" height="100" rx="6" fill="#f6d5de"/><path d="M80 70c0-26 40-26 40 0" stroke="#f6d5de" stroke-width="6" fill="none"/><rect x="55" y="110" width="90" height="10" fill="#e9b9c6"/>`,
+four:(a,b)=>`<rect width="200" height="250" fill="${a}"/><rect y="150" width="200" height="100" fill="${b}" opacity=".5"/>${dress(10,.8,'#f6d5de')}${dress(58,.88,'#ffffff')}${dress(106,.96,'#f6d5de')}${dress(152,1.04,'#ffffff')}`};
+document.getElementById('ads').innerHTML=ads.map((a,i)=>`<article class="ad"><div class="head"><i></i><div><b>ateliearaucaria</b><small>Patrocinado · Anúncio ${i+1}: ${esc(a.name)}</small></div></div>
+<div class="poster"><svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenes[a.scene](a.bg[0],a.bg[1])}</svg><p>${esc(a.line)}</p></div>
+<div class="body"><p style="margin:0">${esc(a.text)}</p><div class="meta"><b>Público:</b> ${esc(a.pub)}</div><div class="meta"><b>Briefing visual:</b> ${esc(a.vis)}</div></div><div class="cta">Enviar mensagem no WhatsApp</div></article>`).join('');
+
+const rot=[
+["0 a 3 s","Close no despertador às 6h40, janela com garoa","\"Curitiba, 6h40. Garoa. Que roupa eu ponho?\"","Um look para o dia inteiro?"],
+["3 a 12 s","Ela veste o vestido midi, o cardigan e o cinto em cortes rápidos","\"Vestido midi, cardigan leve e cinto. Pronto.\"","Kit Dia Inteiro Curitiba"],
+["12 a 25 s","Meio-dia, sol forte. Ela tira o cardigan e amarra nos ombros","\"Meio-dia abriu sol? Tira o cardigan e o vestido segura sozinho.\"","Sol: só o vestido"],
+["25 a 38 s","Fim de tarde, vento. Cardigan de volta, cinto por cima","\"Esfriou? Cardigan de novo e o cinto marca a cintura.\"","Garoa: camada por cima"],
+["38 a 50 s","Ela chega à confraternização, troca a sandália e solta o cabelo","\"E da firma para a festa sem passar em casa.\"","Do 36 ao 48 · provador em casa"],
+["50 a 60 s","Ela olha para a câmera segurando o celular com o WhatsApp aberto","\"Chama a gente no WhatsApp. Pedidos até 20 de dezembro chegam antes do Natal.\"","R$ 329 em 3x · link na bio"]];
+document.querySelector('#roteiroT tbody').innerHTML=rot.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const cal=[
+["7","segunda","Reels","Produto","O dia inteiro com o mesmo look (o roteiro acima)","Curitiba resolveu ter 4 estações hoje? Esse look aguenta todas. Vestido midi, cardigan leve e cinto, do 36 ao 48.","Comente \"KIT\" que a gente manda os detalhes no direct."],
+["8","terça","Carrossel","Dica","1 kit, 3 looks: trabalho, almoço e confraternização","Três ocasiões, as mesmas três peças. Salve para lembrar na hora de se vestir.","Salve o post e mande para a amiga que vive dizendo que não tem roupa."],
+["9","quarta","Stories","Bastidor","Chegada das peças e a dona separando os kits por tamanho","Chegou! Separando os 40 kits de dezembro, 8 em cada tamanho.","Enquete: qual cor você escolheria?"],
+["10","quinta","Carrossel","Dica","Como acertar seu tamanho comprando pelo celular","Pega a fita métrica: busto, cintura e quadril. Em 2 minutos você descobre seu tamanho na nossa tabela.","Mande suas medidas no WhatsApp que a gente indica o tamanho."],
+["11","sexta","Reels","Prova","Provador em casa: o motoboy chega, ela prova 2 tamanhos e fica com o que serviu","Assim funciona o provador em casa. Sem fila, sem provador apertado, sem trocar pelos Correios.","Chama no WhatsApp para agendar o seu."],
+["12","sábado","Post","Oferta","Kit Dia Inteiro: R$ 329 em 3x ou R$ 312,55 no Pix","Último fim de semana tranquilo para garantir: pedidos até 20/12 chegam antes do Natal em Curitiba.","Link na bio ou WhatsApp. Restam poucos kits em alguns tamanhos."],
+["13","domingo","Stories","Conversa","Caixinha de perguntas: tamanho, tecido, entrega","Pergunta o que quiser sobre o kit. Respondo tudo aqui.","Responda na caixinha. As melhores viram post na semana que vem."]];
+document.getElementById('cal').innerHTML=cal.map(c=>`<li><div class="d">${c[0]}<small>${c[1]} · ${esc(c[2])}</small></div><div><span class="pill">${esc(c[3])}</span><h3 style="font-size:20px">${esc(c[4])}</h3></div><div><p><b>Legenda:</b> ${esc(c[5])}</p><p class="meta"><b>Chamada:</b> ${esc(c[6])}</p></div></li>`).join('');
+
+const chat=[
+["c","Cliente","Oi, quanto é o kit do anúncio?"],
+["m","Saudação","Oi! Que bom que você chamou 😊 Aqui é a Carol, do Ateliê Araucária. O Kit Dia Inteiro sai por R$ 329 em 3x sem juros, ou R$ 312,55 no Pix."],
+["m","Qualificação","Para eu te ajudar a escolher: você usa mais para o trabalho ou para ocasiões? E qual tamanho costuma vestir?"],
+["c","Cliente","Trabalho, uso 44 mas às vezes 46"],
+["m","Apresentação","Perfeito. Como você fica entre o 44 e o 46, o motoboy leva os dois e você prova em casa. O vestido vem em vinho, verde ou preto. Qual cor te agrada mais?"],
+["c","Cliente","Verde!"],
+["m","Fechamento","Ótima escolha. Posso agendar a entrega para amanhã à tarde? Só preciso do seu endereço e do melhor horário. Pedido até 20/12 chega antes do Natal."]];
+document.getElementById('chat').innerHTML=chat.map(m=>`<div class="msg ${m[0]=='m'?'me':''}"><small>${esc(m[1])}</small>${esc(m[2])}</div>`).join('');
+const objs=[
+["Está caro.","Separado, as peças saem por R$ 397. No kit fica R$ 329 em 3x de R$ 109,67, e você ainda prova em casa antes de pagar."],
+["Vou pensar.","Claro! Te mando a foto das 3 cores para você ver com calma. Só aviso que restam poucos kits no seu tamanho."],
+["Tenho medo de não servir.","Por isso o motoboy leva 2 tamanhos. Você paga só o que servir, e a troca em 7 dias é grátis."],
+["Não sou de Curitiba.","Enviamos pelos Correios para todo o Brasil. Te passo a tabela de medidas para acertar o tamanho."],
+["Vi mais barato na internet.","Lá você não prova antes nem tem troca na porta de casa. Aqui o atendimento é com a gente, do pedido à troca."]];
+document.getElementById('objs').innerHTML=objs.map(o=>`<div><b>"${esc(o[0])}"</b><br>${esc(o[1])}</div>`).join('');
+
+const card=(w,h,t)=>`<div class="card"><div class="when">${w}</div><h3 style="font-size:18px">${esc(h)}</h3><p>${esc(t)}</p></div>`;
+document.getElementById('seq').innerHTML=[
+["2 h","Lembrete leve","Oi! Conseguiu ver as fotos das cores? Se quiser, separo o seu tamanho enquanto você decide."],
+["24 h","Tirar a dúvida","Muita gente fica em dúvida no tamanho. O provador em casa resolve: levamos 2 tamanhos e você paga só o que ficar. Quer agendar?"],
+["3 dias","Prazo real","Último aviso, prometo: pedidos até 20/12 chegam antes do Natal. Quer que eu reserve o seu kit?"]].map(s=>card(...s)).join('');
+document.getElementById('pos').innerHTML=[
+["Dia 0","Agradecimento","Obrigada pela compra! Seu kit sai hoje. Qualquer coisa, é só chamar aqui."],
+["Dia 3","Como ficou e avaliação","Como ficou o look? Se gostou, uma avaliação no Google ajuda demais uma loja pequena. Leva 1 minuto: link do nosso Perfil no Google. Se não ficou bom, a troca é grátis até o dia 7."],
+["Dia 30","Recompra","Chegaram calças de alfaiataria que combinam com o seu cardigan. Quer ver as fotos antes de irem para o Instagram?"]].map(s=>card(...s)).join('');
+}
+</script>
+</body>
+</html>
